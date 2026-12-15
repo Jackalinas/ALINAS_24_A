@@ -1,0 +1,41 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Welcome | JACK.</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="welcome-page">
+
+    <div class="welcome-overlay"></div>
+
+    <main class="welcome-content">
+        <span class="eyebrow">WELCOME TO MY DIGITAL WORLD</span>
+
+        <h1>HELLO, I'M <span class="gradient-text">JACK.</span></h1>
+
+        <h2>Creative Thinker. Future Developer.</h2>
+
+        <p>
+            Welcome to my personal portfolio. Explore my creativity,
+            programming journey, skills, and projects.
+        </p>
+
+        <a href="home.html" class="btn btn-primary">
+            ENTER PORTFOLIO <span>→</span>
+        </a>
+
+        <div class="welcome-footer">
+            <span>DESIGNED BY JACK KRESSLEY ALINAS</span>
+            <span>© <span id="welcomeYear"></span></span>
+        </div>
+    </main>
+
+    <script>
+        document.getElementById("welcomeYear").textContent =
+            new Date().getFullYear();
+    </script>
+</body>
+</html>

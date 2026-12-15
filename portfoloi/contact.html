@@ -1,0 +1,248 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contact | JACK.</title>
+
+    <link rel="stylesheet" href="style.css">
+
+    <!-- Leaflet Map CSS -->
+    <link
+        rel="stylesheet"
+        href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
+    >
+
+    <script src="https://unpkg.com/lucide@latest"></script>
+</head>
+<body>
+
+<header class="navbar">
+    <a href="home.html" class="logo">JACK<span>.</span></a>
+
+    <button class="menu-toggle" id="menuToggle" aria-label="Open menu">
+        <i data-lucide="menu"></i>
+    </button>
+
+    <nav id="navMenu">
+        <a href="home.html">Home</a>
+        <a href="about.html">About</a>
+        <a href="skills.html">Skills</a>
+        <a href="projects.html">Projects</a>
+        <a href="contact.html" class="nav-contact active-link">Let's Talk</a>
+    </nav>
+</header>
+
+<main>
+    <section class="section">
+
+        <div class="section-heading reveal">
+            <span class="eyebrow">04 / GET IN TOUCH</span>
+            <h1 class="page-title">
+                Let's <span class="gradient-text">Connect.</span>
+            </h1>
+            <p>Find me on my social media platforms.</p>
+        </div>
+
+        <!-- CONTACT CARD -->
+        <div class="contact-card reveal">
+
+            <span class="eyebrow">LET'S CONNECT</span>
+
+            <h2>
+                Have an idea?<br>
+                <span class="gradient-text">Let's make it happen.</span>
+            </h2>
+
+            <p>
+                I'm always interested in learning, collaborating,
+                and exploring new creative opportunities.
+            </p>
+
+            <div class="contact-links">
+
+                <a href="https://github.com/Jackalinas"
+                   target="_blank" rel="noopener noreferrer">
+                    <i data-lucide="github"></i>
+                    GitHub
+                    <i data-lucide="arrow-up-right"></i>
+                </a>
+
+                <a href="https://instagram.com/clintttzy_"
+                   target="_blank" rel="noopener noreferrer">
+                    <i data-lucide="instagram"></i>
+                    Instagram
+                    <i data-lucide="arrow-up-right"></i>
+                </a>
+
+                <a href="https://tiktok.com/@lyricsmotion1.0"
+                   target="_blank" rel="noopener noreferrer">
+                    <i data-lucide="music-2"></i>
+                    TikTok
+                    <i data-lucide="arrow-up-right"></i>
+                </a>
+
+            </div>
+        </div>
+
+        <!-- LOCATION MAP -->
+        <div class="location-section reveal">
+
+            <span class="eyebrow">MY AREA / BUKIDNON</span>
+
+            <h2 class="location-title">
+                Explore <span class="gradient-text">My Locations.</span>
+            </h2>
+
+            <p class="location-description">
+                Explore important places around Alae and nearby
+                Manolo Fortich, Bukidnon.
+                Click a marker to see its location.
+            </p>
+
+            <div class="map-card">
+                <div id="contactMap" aria-label="Map of Alae and nearby locations"></div>
+            </div>
+
+            <p class="map-note">
+                <i data-lucide="info"></i>
+                The Fatima marker is approximate for privacy.
+                Some business pins are approximate and need local verification.
+            </p>
+
+            <div class="location-count">
+                <span class="live-dot"></span>
+                <span>10 LOCATION MARKERS</span>
+            </div>
+
+        </div>
+
+    </section>
+</main>
+
+<footer>
+    <a href="home.html" class="logo">JACK<span>.</span></a>
+    <p>Designed and developed by Jack Kressley Alinas.</p>
+    <span>© <span class="current-year"></span> JACK.</span>
+</footer>
+
+<script src="script.js"></script>
+
+<!-- Leaflet Map JavaScript -->
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+
+    // Center the map around Alae, Manolo Fortich
+    const map = L.map("contactMap").setView(
+        [8.4215, 124.8140],
+        13
+    );
+
+    // OpenStreetMap tiles
+    L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png", {
+        attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors',
+        maxZoom: 19
+    }).addTo(map);
+
+    // Location markers
+    // Coordinates marked approximate should be checked locally.
+    const locations = [
+        {
+            name: "Fatima, Alae",
+            category: "Home Area",
+            coordinates: [8.4200, 124.8110],
+            note: "Approximate Fatima area marker. Exact home location is not shown."
+        },
+        {
+            name: "Northern Bukidnon State College (NBSC)",
+            category: "Education",
+            coordinates: [8.36071, 124.86942],
+            note: "Sitio Kihare, Tankulan, Manolo Fortich, Bukidnon."
+        },
+        {
+            name: "Jollibee Manolo Fortich",
+            category: "Restaurant",
+            coordinates: [8.3695, 124.8685],
+            note: "Approximate Tankulan area marker. Verify the exact branch pin."
+        },
+        {
+            name: "Sto. Niño Parish de Alae",
+            category: "Church",
+            coordinates: [8.42424, 124.81392],
+            note: "Alae, Manolo Fortich, Bukidnon."
+        },
+        {
+            name: "Manolo Fortich Police Station",
+            category: "Police Station",
+            coordinates: [8.36954, 124.86806],
+            note: "Sayre Highway, Manolo Fortich."
+        },
+        {
+            name: "Manolo Fortich Fire Station",
+            category: "Fire Station",
+            coordinates: [8.36935, 124.86795],
+            note: "Manolo Fortich, Bukidnon."
+        },
+        {
+            name: "Alae DIY",
+            category: "Local Business",
+            coordinates: [8.4215, 124.8120],
+            note: "Approximate Alae area marker. Confirm the exact shop location."
+        },
+        {
+            name: "Alae Colex",
+            category: "Local Business",
+            coordinates: [8.4220, 124.8125],
+            note: "Approximate Alae area marker. Confirm the exact business location."
+        },
+        {
+            name: "Alae, Manolo Fortich",
+            category: "Barangay",
+            coordinates: [8.42264, 124.81425],
+            note: "Alae, Manolo Fortich, Bukidnon."
+        },
+        {
+            name: "Rebisco Bukidnon",
+            category: "Local Business",
+            coordinates: [8.4156, 124.81219],
+            note: "Reported location in Alae, Manolo Fortich."
+        }
+    ];
+
+    // Add all markers to the map
+    locations.forEach(function (place) {
+
+        const marker = L.marker(place.coordinates).addTo(map);
+
+        marker.bindPopup(`
+            <div class="map-popup">
+                <strong>${place.name}</strong>
+                <span>${place.category}</span>
+                <p>${place.note}</p>
+            </div>
+        `);
+
+    });
+
+    // Fit the map around all markers
+    const markerBounds = L.latLngBounds(
+        locations.map(place => place.coordinates)
+    );
+
+    map.fitBounds(markerBounds, {
+        padding: [35, 35]
+    });
+
+    // Fix map sizing when the page finishes loading
+    setTimeout(function () {
+        map.invalidateSize();
+    }, 300);
+
+});
+</script>
+
+</body>
+</html>
